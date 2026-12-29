@@ -224,15 +224,16 @@ void main() {
       });
 
       test('daylight saving zones are one hour ahead of standard ones', () {
-        for (final MapEntry(key: zone, value: hour) in {
+        for (final entry in {
           'EDT': 16,
           'CDT': 17,
           'MDT': 18,
           'PDT': 19,
         }.entries) {
+          final zone = entry.key;
           expect(
             pick('Mon, 01 Jul 24 12:00:00 $zone').asDateTimeOrThrow(),
-            DateTime.utc(2024, 7, 1, hour),
+            DateTime.utc(2024, 7, 1, entry.value),
             reason: zone,
           );
         }
