@@ -223,9 +223,25 @@ void main() {
         );
       });
 
+      test('daylight saving zones are one hour ahead of standard ones', () {
+        for (final entry in {
+          'EDT': 16,
+          'CDT': 17,
+          'MDT': 18,
+          'PDT': 19,
+        }.entries) {
+          final zone = entry.key;
+          expect(
+            pick('Mon, 01 Jul 24 12:00:00 $zone').asDateTimeOrThrow(),
+            DateTime.utc(2024, 7, 1, entry.value),
+            reason: zone,
+          );
+        }
+      });
+
       test('parse DateTime with timezone PDT', () {
         const input = '20230109T123154PDT';
-        final time = DateTime.utc(2023, 01, 09, 20, 31, 54);
+        final time = DateTime.utc(2023, 01, 09, 19, 31, 54);
         expect(pick(input).asDateTimeOrThrow(), time);
       });
 
@@ -339,7 +355,7 @@ void main() {
 
       test('parse DateTime with timezone PDT', () {
         const input = 'Mon, 01 Nov 99 11:53:11 PDT';
-        final time = DateTime.utc(1999, 11, 01, 19, 53, 11);
+        final time = DateTime.utc(1999, 11, 01, 18, 53, 11);
         expect(pick(input).asDateTimeOrThrow(), time);
       });
 
@@ -557,7 +573,7 @@ void main() {
 
       test('parse DateTime with timezone PDT', () {
         const input = 'Monday, 01-Nov-99 11:53:11 PDT';
-        final time = DateTime.utc(1999, 11, 01, 19, 53, 11);
+        final time = DateTime.utc(1999, 11, 01, 18, 53, 11);
         expect(pick(input).asDateTimeOrThrow(), time);
       });
 
