@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Fix** `EDT`, `CDT`, `MDT` and `PDT` are now one hour ahead of their standard time zones, as defined by RFC 822. Parsed dates in these zones were one hour late.
+
 ## 1.4.0 (`17.11.26`)
 
 - **New** `--dart-define=deep_pick.redactValues=true` redacts the values in error messages of every pick by default, also in other isolates [#79](https://github.com/passsy/deep_pick/pull/79).
